@@ -1,5 +1,7 @@
 @echo off
 setlocal
+rem the script's folder, before shift moves %0 to the arguments
+set "ROOT=%~dp0"
 set "CONFIG=Release"
 set "CONFIG_LOWER=release"
 set "RUN_TESTS=0"
@@ -60,7 +62,7 @@ echo Usage: build.cmd [Debug^|Release] [--test] [--vulkan] [--reconfigure] [--ta
 exit /b 0
 
 :build
-pushd "%~dp0"
+pushd "%ROOT%"
 if errorlevel 1 exit /b 1
 
 set "OUT_DIR=%CD%\build\windows"
