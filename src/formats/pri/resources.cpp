@@ -228,7 +228,8 @@ Strings strings(std::span<const std::uint8_t> bytes) {
         const std::size_t environment = file.u16(at), schema = file.u16(at + 4),
                           schema_reference = file.u16(at + 6), decision_section = file.u16(at + 8),
                           type_count = file.u16(at + 10), group_count = file.u16(at + 12),
-                          info_group_count = file.u16(at + 14), info_count = file.u32(at + 16);
+                          info_group_count = file.u16(at + 14), info_count = file.u32(at + 16),
+                          candidate_count = file.u32(at + 20);
         // maps too large for 16-bit tables keep theirs elsewhere: no title's names are there
         if (file.u32(at + 28))
             continue;
@@ -270,7 +271,10 @@ Strings strings(std::span<const std::uint8_t> bytes) {
                         file.u8(entry) == 1
                             ? data_item(file, section(file.u16(entry + 6), "[mrm_dataitem]"),
                                         file.u16(entry + 4))
-                            : file.at(data + file.u32(entry + 4), file.u16(entry + 2));
+                            // a value kept in the map itself is in the text that follows
+                            // the candidates, not among them
+                            : file.at(data + candidate_count * 8 + file.u32(entry + 4),
+                                      file.u16(entry + 2));
                     if ((total += value.size()) > limit)
                         throw std::runtime_error("Resource index: too much text");
                     std::string text;

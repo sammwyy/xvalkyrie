@@ -59,11 +59,13 @@ the layout below is what three unpacked Series titles have, checked against what
   2 per item, then the UTF-16 names and the ASCII names. `ms-resource:AppName` is the
   item `AppName` in the scope `resources`.
 - `[mrm_res_map2_]`: at 4 the section of the names, at 8 that of the decisions, at 10
-  how many value types, groups, item info groups (u16) and item infos (u32). Then the
-  value types (8 bytes, the type in the second half: 0 UTF-16 string, 3 ASCII, 4 UTF-8,
-  1/5/6 paths, 2 data), the groups (first item, info group), the info groups (size,
-  first info), the infos (decision, first candidate) and the candidates, 8 bytes each:
-  kind (1: in a data section), value type, 0, item of the data section, data section.
+  how many value types, groups, item info groups (u16), item infos and candidates (u32).
+  Then the value types (8 bytes, the type in the second half: 0 UTF-16 string, 3 ASCII,
+  4 UTF-8, 1/5/6 paths, 2 data), the groups (first item, info group), the info groups
+  (size, first info), the infos (decision, first candidate) and the candidates, 8 bytes
+  each. Kind 1, in a data section: value type, 0, item of the data section, data
+  section. Kind 0, in the map itself: value type, length (u16), offset (u32) into the
+  values that follow the last candidate.
 - `[mrm_dataitem]`: at 4 the number of strings and of blobs, then (offset, length) u16
   pairs for the strings and u32 pairs for the blobs, then the bytes.
 
