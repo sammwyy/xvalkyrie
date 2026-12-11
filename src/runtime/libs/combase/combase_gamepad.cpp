@@ -118,20 +118,21 @@ class Reading final : public IGamepadReading {
     STDMETHODIMP get_Is##Name##Pressed(boolean *value) override {                                  \
         return put<boolean>(value, (raw_.buttons & (Bit)) != 0);                                   \
     }
-    XV_PRESSED(DPadUp, 0x1);
-    XV_PRESSED(DPadDown, 0x2);
-    XV_PRESSED(DPadLeft, 0x4);
-    XV_PRESSED(DPadRight, 0x8);
-    XV_PRESSED(Menu, 0x10);
-    XV_PRESSED(View, 0x20);
-    XV_PRESSED(LeftThumbstick, 0x40);
-    XV_PRESSED(RightThumbstick, 0x80);
-    XV_PRESSED(LeftShoulder, 0x100);
-    XV_PRESSED(RightShoulder, 0x200);
-    XV_PRESSED(A, 0x1000);
-    XV_PRESSED(B, 0x2000);
-    XV_PRESSED(X, 0x4000);
-    XV_PRESSED(Y, 0x8000);
+    // the bits of xv::input::Button, which are the console's GamepadButtons
+    XV_PRESSED(DPadUp, input::dpad_up);
+    XV_PRESSED(DPadDown, input::dpad_down);
+    XV_PRESSED(DPadLeft, input::dpad_left);
+    XV_PRESSED(DPadRight, input::dpad_right);
+    XV_PRESSED(Menu, input::menu);
+    XV_PRESSED(View, input::view);
+    XV_PRESSED(LeftThumbstick, input::left_thumbstick);
+    XV_PRESSED(RightThumbstick, input::right_thumbstick);
+    XV_PRESSED(LeftShoulder, input::left_shoulder);
+    XV_PRESSED(RightShoulder, input::right_shoulder);
+    XV_PRESSED(A, input::a);
+    XV_PRESSED(B, input::b);
+    XV_PRESSED(X, input::x);
+    XV_PRESSED(Y, input::y);
 #undef XV_PRESSED
 #define XV_AXIS(Name, Field)                                                                       \
     STDMETHODIMP get_##Name(float *value) override { return put(value, raw_.Field); }
